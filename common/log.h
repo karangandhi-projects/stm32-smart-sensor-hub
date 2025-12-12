@@ -127,6 +127,16 @@ void CLI_OnExternalOutput(void);
 #define LOG_WARN(fmt, ...)   Log_Print(LOG_LEVEL_WARN,  __FILE__, __LINE__, __func__, fmt, ##__VA_ARGS__)
 #define LOG_ERROR(fmt, ...)  Log_Print(LOG_LEVEL_ERROR, __FILE__, __LINE__, __func__, fmt, ##__VA_ARGS__)
 
+/**
+ * @brief Get the current log timestamp in milliseconds.
+ *
+ * This helper is used by modules that want a timestamp compatible
+ * with the logging system.
+ *
+ * @return Current timestamp in milliseconds.
+ */
+uint32_t Log_GetTimestampMs(void);
+
 /** @} */ /* end of logging group */
 
 #ifdef __cplusplus

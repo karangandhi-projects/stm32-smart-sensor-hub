@@ -12,6 +12,12 @@
 #include <stdio.h>
 #include <string.h>
 
+uint32_t Log_GetTimestampMs(void)
+{
+    return HAL_GetTick();
+}
+
+
 /**
  * @brief UART handle used for log output.
  *
