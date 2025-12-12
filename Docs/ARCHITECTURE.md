@@ -146,7 +146,14 @@ The application consumes sensors through interfaces so backends can be swapped w
 This design makes it trivial to drop in real I²C/SPI/ADC sensors later
 without changing application code.
 
----
+```c
+typedef enum {
+    POWER_MODE_ACTIVE,
+    POWER_MODE_IDLE,
+    POWER_MODE_SLEEP,
+    POWER_MODE_STOP
+} PowerMode_t;
+```
 
 ## 5. Power Management Layer (`power/`)
 

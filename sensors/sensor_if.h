@@ -60,4 +60,6 @@ const SensorIF_t * Sensor_GetInterface(void);
 }
 #endif
 
+/** @} */ /* end of sensors group */
+
 #endif /* SENSOR_IF_H */

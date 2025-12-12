@@ -11,6 +11,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 
 uint32_t Log_GetTimestampMs(void)
 {
@@ -88,6 +89,18 @@ void Log_Print(LogLevel_t level,
     {
         return;
     }
+
+    /* Apply global filters: enabled flag and min log level. */
+    if ((!s_enabled) || (level < s_minLevel))
+    {
+        return;
+    }
+
+    /* 🔴 THIS IS THE CRITICAL FILTER 🔴 */
+     if ((s_logUart == NULL) || (!s_enabled) || (level < s_minLevel))
+     {
+         return;
+     }
 
     char buffer[LOG_MAX_MESSAGE_LENGTH];
     char logPrefix[96];

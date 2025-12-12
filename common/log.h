@@ -52,6 +52,49 @@ typedef enum
  */
 void Log_Init(UART_HandleTypeDef *huart);
 
+void Log_SetLevel(LogLevel_t level);
+LogLevel_t Log_GetLevel(void);
+void Log_Enable(bool enable);
+bool Log_IsEnabled(void);
+
+
+/**
+ * @brief Set the minimum log level.
+ *
+ * Messages below this level will be filtered out.
+ *
+ * @param level New minimum log level.
+ *
+ * @return None.
+ */
+void Log_SetLevel(LogLevel_t level);
+
+/**
+ * @brief Get the current minimum log level.
+ *
+ * @return The active minimum log level.
+ */
+LogLevel_t Log_GetLevel(void);
+
+/**
+ * @brief Enable or disable logging globally.
+ *
+ * When disabled, Log_Print() returns immediately without writing
+ * anything to the UART. CLI output is not affected by this flag.
+ *
+ * @param enable true to enable logging, false to disable.
+ *
+ * @return None.
+ */
+void Log_Enable(bool enable);
+
+/**
+ * @brief Query whether logging is currently enabled.
+ *
+ * @return true if logging is enabled, false otherwise.
+ */
+bool Log_IsEnabled(void);
+
 /**
  * @brief Set the minimum log level.
  *
